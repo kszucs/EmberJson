@@ -18,7 +18,6 @@ from emberserde.error import (
 from std.builtin.rebind import rebind_var
 
 
-@fieldwise_init
 struct KeyValuePair(Copyable, Hashable):
     # `key_hash` is cached so duplicate-key checks and lookups can short-circuit
     # on a UInt64 compare before falling back to a String compare on collision.
@@ -27,6 +26,16 @@ struct KeyValuePair(Copyable, Hashable):
     var key_hash: UInt64
     var key: String
     var value: Value
+
+    # Written out, not `@fieldwise_init`: since mojo 1.4.0.dev2026121505 the
+    # synthesized initializer resolves `Value.__init__`, whose `Variant`
+    # overload names `Object` and so `KeyValuePair` again, which the compiler
+    # reports as a recursive reference when `from_json` is imported first.
+    @always_inline
+    def __init__(out self, key_hash: UInt64, var key: String, var value: Value):
+        self.key_hash = key_hash
+        self.key = key^
+        self.value = value^
 
     @always_inline
     def __init__(out self, var key: String, var value: Value):

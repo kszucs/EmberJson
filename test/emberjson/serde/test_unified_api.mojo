@@ -40,7 +40,7 @@ def _invalid_utf8_wire(out s: String):
     b.append(0xFF)
     for c in '"}'.as_bytes():
         b.append(c)
-    s = String(StringSlice(unsafe_from_utf8=Span[Byte, origin_of(b)](b)))
+    s = String(StringSlice(unsafe_from_utf8=Span(b)))
 
 
 def test_value_round_trips() raises:

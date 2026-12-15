@@ -230,7 +230,7 @@ def test_embedded_nul_after_scalar_is_rejected() raises:
             out.append(b)
         return out^
 
-    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes)]:
+    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes[0])]:
         return StringSlice(unsafe_from_utf8=Span(bytes))
 
     # Short inputs (byte-walk engine) and padded inputs (index engine) must
@@ -282,7 +282,7 @@ def test_raw_control_byte_in_string_is_rejected() raises:
             out.append(b)
         return out^
 
-    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes)]:
+    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes[0])]:
         return StringSlice(unsafe_from_utf8=Span(bytes))
 
     for byte in [Byte(0x00), Byte(0x01), Byte(0x1F)]:
@@ -305,7 +305,7 @@ def test_raw_control_byte_in_string_rejected_via_reflection() raises:
             out.append(b)
         return out^
 
-    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes)]:
+    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes[0])]:
         return StringSlice(unsafe_from_utf8=Span(bytes))
 
     var data = with_byte('["a', 0, 'a"]')
@@ -325,7 +325,7 @@ def test_raw_nul_in_object_key_is_rejected() raises:
             out.append(b)
         return out^
 
-    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes)]:
+    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes[0])]:
         return StringSlice(unsafe_from_utf8=Span(bytes))
 
     var data = with_byte('{"a', 0, 'b":1}')
@@ -347,7 +347,7 @@ def test_raw_nul_in_top_level_string_is_rejected() raises:
             out.append(b)
         return out^
 
-    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes)]:
+    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes[0])]:
         return StringSlice(unsafe_from_utf8=Span(bytes))
 
     var data = with_byte('"a', 0, 'a"')
@@ -369,7 +369,7 @@ def test_raw_control_byte_rejected_at_every_scanner_boundary() raises:
             out.append(b)
         return out^
 
-    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes)]:
+    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes[0])]:
         return StringSlice(unsafe_from_utf8=Span(bytes))
 
     # Filler string elements used only to push the "a<NUL>a" string's
@@ -419,7 +419,7 @@ def test_escaped_and_printable_bytes_still_accepted() raises:
             out.append(b)
         return out^
 
-    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes)]:
+    def as_slice(ref bytes: List[Byte]) -> StringSlice[origin_of(bytes[0])]:
         return StringSlice(unsafe_from_utf8=Span(bytes))
 
     # A properly-escaped NUL (a six-character escape sequence, no raw
