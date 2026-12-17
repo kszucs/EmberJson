@@ -30,11 +30,11 @@ float_round_trip = { cmd = "mojo -D ASSERT=all -I . test_float_roundtrip.mojo" }
 demo = { cmd = "mojo -I . reflection_demo.mojo" }
 
 [dependencies]
-mojo = "==1.4.0.dev2026121505"
+mojo = "==1.4.0.dev2026121709"
 # Pinned to a commit so it only moves when this rev is bumped, and so the
 # nightly canary can re-solve emberserde's build environment against a new
 # compiler (`pixi update mojo emberserde`) without also pulling new commits.
-emberserde = { git = "https://github.com/kszucs/EmberSerde.git", rev = "8b74f692371698223e185437584efc72ae39078e" }
+emberserde = { git = "https://github.com/kszucs/EmberSerde.git", rev = "3649f7d07ea4821a0f63dd415b3f2f3cb12ffb5a" }
 
 
 
@@ -46,7 +46,7 @@ version = "0.5.0"
 backend = { name = "pixi-build-mojo", version = ">=0.2.6,<0.3" }
 
 [package.host-dependencies]
-mojo-compiler = "==1.4.0.dev2026121505"
+mojo-compiler = "==1.4.0.dev2026121709"
 
 # The library imports emberserde throughout (`__init__`, `value`, `object`,
 # `array`, `lazy`, `schema`, `traits`, `_serde/`), so `mojo precompile`
@@ -54,9 +54,9 @@ mojo-compiler = "==1.4.0.dev2026121505"
 # at run time -- the workspace [dependencies] entry above only covers dev
 # tasks. Keep all three in sync, `rev` included.
 [package.build-dependencies]
-mojo-compiler = "==1.4.0.dev2026121505"
-emberserde = { git = "https://github.com/kszucs/EmberSerde.git", rev = "8b74f692371698223e185437584efc72ae39078e" }
+mojo-compiler = "==1.4.0.dev2026121709"
+emberserde = { git = "https://github.com/kszucs/EmberSerde.git", rev = "3649f7d07ea4821a0f63dd415b3f2f3cb12ffb5a" }
 
 [package.run-dependencies]
-mojo-compiler = "==1.4.0.dev2026121505"
-emberserde = { git = "https://github.com/kszucs/EmberSerde.git", rev = "8b74f692371698223e185437584efc72ae39078e" }
+mojo-compiler = "==1.4.0.dev2026121709"
+emberserde = { git = "https://github.com/kszucs/EmberSerde.git", rev = "3649f7d07ea4821a0f63dd415b3f2f3cb12ffb5a" }
